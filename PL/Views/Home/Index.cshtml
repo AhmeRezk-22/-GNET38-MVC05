@@ -1,0 +1,83 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<main role="main" class="pb-3">
+    <div class="row">
+        <div class="col-md-6 col-lg-7 col-12">
+            <div class="info mt-4">
+                <header class="text-black-alternative">
+                    <h2 class="fw-bolder display-2 mb-4">
+                        Your body can
+                        <span class="text-primary-color">stand almost</span> anything
+                    </h2>
+                    <p class="mb-4">
+                        It's your mind that needs convincing. Push past your limits,
+                        stay committed, and watch as your body transforms into a powerhouse of
+                        strength and resilience. Start your journey today!
+                    </p>
+                </header>
+
+                <div class="stats-bar">
+                    <div class="row g-0">
+                        <div class="col-4">
+                            <div class="stat">
+                                <span class="fw-bolder fs-5 d-block mb-1">@Model.TotalMembers</span>
+                                <h3 class="fs-5 fw-normal">Total Members</h3>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat">
+                                <span class="fw-bolder fs-5 d-block mb-1">@Model.ActiveMembers</span>
+                                <h3 class="fs-5 fw-normal">Active Members</h3>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat">
+                                <span class="fw-bolder fs-5 d-block mb-1">@Model.TotalTrainers</span>
+                                <h3 class="fs-5 fw-normal">Trainers</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-4">
+                            <div class="stat">
+                                <span class="fw-bolder fs-5 d-block mb-1">@Model.UpcomingSessions</span>
+                                <h3 class="fs-5 fw-normal">Upcoming Sessions</h3>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat">
+                                <span class="fw-bolder fs-5 d-block mb-1">@Model.OngoingSessions</span>
+                                <h3 class="fs-5 fw-normal">Ongoing Sessions</h3>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat">
+                                <span class="fw-bolder fs-5 d-block mb-1">@Model.CompletedSessions</span>
+                                <h3 class="fs-5 fw-normal">Completed Sessions</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buttons my-4">
+                    <a asp-controller="Members" asp-action="Index"
+                       class="get-started bg-primary-color text-white btn rounded-5 fw-medium px-3 py-2 me-3 border-2 border-primary-color">
+                        Get Started
+                    </a>
+                    <a asp-controller="Sessions" asp-action="Index"
+                       class="explore-more border-primary-color btn rounded-5 fw-medium px-3 py-2 border-2 text-primary-color">
+                        Explore More
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 offset-md-2 col-12 order-first order-md-last">
+            <div class="character d-md-block d-flex justify-content-center mt-4">
+                <img src="~/images/Theo Vance.jpg" alt="Trainer" style="max-width:100%;" />
+            </div>
+        </div>
+    </div>
+</main>
